@@ -1,0 +1,43 @@
+Package: edgar8k
+Title: Download and Clean SEC 8-K Filings into an Arrow Dataset
+Version: 0.1.0
+Authors@R:
+    person("Diego", "Bonelli", email = "diego.bonelli@bde.es", role = c("aut", "cre"))
+Description: Downloads every U.S. SEC Form 8-K and 8-K/A filing from EDGAR and
+    cleans each one with the Loughran-McDonald "Stage One" parse (remove
+    encoded binaries, HTML/XML/XBRL markup, and tables; preserve tagged
+    exhibits and the SEC header). To fit a constrained disk budget, filings are
+    processed one quarter at a time: raw filings are downloaded to a transient
+    scratch directory, cleaned, and written into a ZSTD-compressed Apache Arrow
+    (Parquet) data set partitioned by year/quarter, after which the scratch
+    directory is deleted. A slim metadata panel (filing identifiers, item
+    flags, cleaning statistics) is built for analysis. Network access respects
+    SEC fair-access limits.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.1)
+Imports:
+    arrow,
+    cli,
+    config,
+    curl,
+    data.table,
+    DBI,
+    duckdb,
+    fs,
+    furrr,
+    future,
+    httr2,
+    parallelly,
+    progressr,
+    rlang,
+    zoo
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+LazyData: false
+URL: https://github.com/dbonelli/edgar8k

@@ -1,0 +1,33 @@
+# --- Data (private; never commit bulk downloads or cleaned corpus) ---
+/data_8k/
+data_8k/
+/data/
+*.parquet
+*.idx
+*.zip
+# Generated stores / scratch
+8k_corpus/
+8k_panel/
+index/
+manifest/
+scratch/
+errors/
+
+# --- Secrets ---
+.Renviron
+
+# --- Generated package docs (run devtools::document() to rebuild) ---
+man/
+
+# --- R / RStudio session cruft ---
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+debug.log
+*.Rcheck/
+*.tar.gz
+
+# --- OS ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+^run_pipeline\.R$
+^data_8k$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.Rhistory$
+^debug\.log$
+^renv$
+^renv\.lock$
+^LICENSE\.md$
+^README\.Rmd$
+^\.gitignore$
+^\.vscode$
+^doc$
+^Meta$

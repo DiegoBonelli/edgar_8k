@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# edgar8k configuration (read by edgar8k::load_config()).
+#
+# Copy this file to your project as `config.yml` and edit, or set the env var
+# R_CONFIG_FILE to point at it. The SEC contact comes from the environment /
+# .Renviron, NOT from this file.
+# ---------------------------------------------------------------------------
+default:
+  # Root directory for ALL data (transient scratch + Arrow datasets + exports).
+  # Relative paths are resolved against the current working directory.
+  data_root: "./data_8k"
+
+  # Filing-period range to build. `~` (null) means "current year/quarter".
+  # The first 8-K filings appear in EDGAR in late 1993 (Q4).
+  date_range:
+    start_year: 1993
+    start_quarter: 4
+    end_year: ~
+    end_quarter: ~
+
+  sec:
+    # REQUIRED by SEC fair-access policy. Format: "Name Org email@domain".
+    # Read from the environment so it is never committed.
+    contact: !expr Sys.getenv("SEC_CONTACT")
+    base_archives: "https://www.sec.gov/Archives/edgar"
+    base_fullindex: "https://www.sec.gov/Archives/edgar/full-index"
+    base_data: "https://data.sec.gov"
+    # Hard SEC ceiling is 10 req/s; load_config() caps these at 10.
+    requests_per_second: 8
+    max_connections: 8
+    max_tries: 5
+    timeout_seconds: 60
+
+  forms:
+    all_8k: ["8-K", "8-K/A"]
+
+  # In-process worker counts. `~` means parallelly::availableCores() - 1.
+  workers:
+    download: 4
+    parse: ~
+
+  # SRAF "Stage One" cleaning options.
+  cleaning:
+    tag_exhibits: true     # wrap each exhibit in <EX-##>...</EX-##>
+    remove_tables: true    # drop <TABLE>...</TABLE> blocks (count them)
+
+  # Storage / footprint controls.
+  storage:
+    compression: "zstd"    # Parquet codec for the cleaned corpus
+    keep_raw: false        # delete each quarter's scratch after cleaning
+
+  overwrite:
+    index: false
+    process: false         # re-download + re-clean quarters even if marked done
+    panel: false
+
+  output:
+    write_csv: false       # the corpus/panel are the products; CSV optional
+    csv_dir: ~             # ~ => <data_root>/final_csv
+
+# Example profile for a many-core server: activate with R_CONFIG_ACTIVE=server.
+server:
+  inherits: default
+  workers:
+    download: 8
+    parse: ~
